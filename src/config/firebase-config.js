@@ -1,26 +1,37 @@
+// FILE: src/firebase.js
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
+// --------------------
+// Firebase config from environment variables
+// --------------------
 const firebaseConfig = {
-  apiKey: "AIzaSyAU5pZlMY3idlxKkQZDD_qDPwk9fESPR_0",
-  authDomain: "expense-tracker-6f194.firebaseapp.com",
-  projectId: "expense-tracker-6f194",
-  storageBucket: "expense-tracker-6f194.firebasestorage.app",
-  messagingSenderId: "1040097972810",
-  appId: "1:1040097972810:web:daa915c2d16a108d420cb3",
-  measurementId: "G-6HKM9LPG3Y"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
+// --------------------
+// Initialize Firebase
+// --------------------
 const app = initializeApp(firebaseConfig);
 
+// --------------------
+// Export Firebase services
+// --------------------
 export const auth = getAuth(app);
 export const provider = new GoogleAuthProvider();
 export const db = getFirestore(app);
 
+export default app;
+
 // firebase login
 // firebase init
 // firebase deploy
-
 
 // https://expense-tracker-6f194.web.app
