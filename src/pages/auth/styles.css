@@ -1,0 +1,96 @@
+/* ===== LOGIN PAGE CONTAINER ===== */
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  text-shadow: -1px 2px 6px rgba(2, 48, 71, 0.54);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 204, 255, 1) 0%,
+    rgba(115, 33, 188, 1) 100%
+  );
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ===== PAGE HEADING ===== */
+.login-page p {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+/* ===== GOOGLE SIGN-IN BUTTON ===== */
+.login-with-google-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* spacing between logo and text */
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: white;
+  color: #444;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.login-with-google-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 -1px 0 rgba(0,0,0,0.04), 0 4px 8px rgba(0,0,0,0.25);
+}
+
+.login-with-google-btn:active {
+  background-color: #f0f0f0;
+  transform: translateY(0);
+}
+
+.login-with-google-btn:focus {
+  outline: none;
+  box-shadow: 0 -1px 0 rgba(0,0,0,0.04), 0 4px 8px rgba(0,0,0,0.25), 0 0 0 3px #c8dafc;
+}
+
+.login-with-google-btn:disabled {
+  filter: grayscale(100%);
+  background-color: #ebebeb;
+  cursor: not-allowed;
+  box-shadow: 0 -1px 0 rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.25);
+}
+
+/* Google logo inside button */
+.google-logo {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .login-page p {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+  }
+
+  .login-with-google-btn {
+    font-size: 1rem;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page p {
+    font-size: 1.8rem;
+  }
+
+  .login-with-google-btn {
+    font-size: 0.95rem;
+    padding: 8px 14px;
+  }
+}
